@@ -160,7 +160,7 @@ document.getElementById("guestbook").addEventListener("submit", async e => {
   ]);
 
   if (error) {
-    alert("Pesan belum berhasil dikirim. Coba lagi ya.");
+    alert("Gagal: " + error.message);
   } else {
     alert("Terima kasih sudah menulis surat untuk Sena! ♡");
     e.target.reset();
