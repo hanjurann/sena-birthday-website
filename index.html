@@ -91,9 +91,82 @@ button{
 </div>
 <p style="margin-top:30px">우리 꼭 만나요 ♡</p>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://jiqehlplkffnodbxqhjx.supabase.co/rest/v1/";
 const SUPABASE_ANON_KEY = "sb_publishable_sRqlF9voFgrmmf3V5Y3aCw_cCAjXjDe";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+// Buku tamu: semua pengunjung dapat membaca pesan
+async function loadMessages() {
+  const area = document.getElementById("messages");
+  const { data, error } = await sb
+    .from("guestbook")
+    .select("guest_name,message,created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    area.textContent = "Pesan belum dapat dimuat.";
+    return;
+  }
+
+  area.replaceChildren();
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "message";
+
+    const name = document.createElement("strong");
+    name.textContent = item.guest_name;
+
+    const message = document.createElement("p");
+    message.textContent = item.message;
+
+    card.append(name, message);
+    area.append(card);
+  });
+}
+
+// RSVP: pengunjung hanya dapat mengirim jawaban
+document.getElementById("rsvp").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const guest_name = document.getElementById("guest").value.trim();
+  const attendance = document.getElementById("attendance").value;
+
+  const { error } = await sb.from("rsvps").insert([
+    { guest_name, attendance }
+  ]);
+
+  alert(error ? "Belum berhasil. Coba lagi ya." : "Terima kasih sudah menjawab! ♡");
+
+  if (!error) e.target.reset();
+});
+
+// Buku tamu: kirim pesan
+document.getElementById("guestbook").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const guest_name = document.getElementById("writer").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const { error } = await sb.from("guestbook").insert([
+    { guest_name, message }
+  ]);
+
+  if (error) {
+    alert("Pesan belum berhasil dikirim. Coba lagi ya.");
+  } else {
+    alert("Terima kasih sudah menulis surat untuk Sena! ♡");
+    e.target.reset();
+    loadMessages();
+  }
+});
+
+loadMessages();
 </script>
 </body>
 </html>
