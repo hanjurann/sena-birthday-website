@@ -110,8 +110,10 @@ async function loadMessages() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    area.textContent = "Pesan belum dapat dimuat.";
-    return;
+  console.error("Guestbook error:", error);
+  area.textContent = "Error: " + error.message;
+  return;
+}
   }
 
   area.replaceChildren();
