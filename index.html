@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>심세나의 여섯 번째 생일</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:24px 14px;
+ background:#fff9e9;color:#66543e;
+ font-family:"Arial","Malgun Gothic",sans-serif;
+ text-align:center
+}
+.card{
+ max-width:520px;margin:auto;padding:30px 22px;
+ background:#fffdf6;border:2px solid #ead9aa;
+ border-radius:25px;box-shadow:0 5px 20px #d9c99b55
+}
+h1{font-size:30px;color:#9b7844}
+h2{font-size:23px;color:#a88a55}
+p{line-height:1.9}
+.photo{
+ width:100%;max-width:280px;aspect-ratio:1;
+ object-fit:cover;border-radius:20px;
+ background:#f4e8c8
+}
+.button{
+ display:block;margin:12px auto;padding:13px;
+ max-width:280px;border-radius:25px;
+ background:#f1dfaa;color:#66543e;
+ text-decoration:none;font-weight:bold
+}
+input,textarea,select{
+ width:100%;padding:12px;margin:7px 0;
+ border:1px solid #dfcca0;border-radius:12px;
+ font-size:16px;background:white
+}
+button{
+ padding:12px 22px;border:0;border-radius:20px;
+ background:#e8d18f;color:#5f4c31;font-size:16px
+}
+.section{margin-top:30px;padding-top:20px;border-top:1px dashed #d9c99b}
+#messages{text-align:left;overflow-wrap:anywhere}
+.message{padding:12px;margin:10px 0;background:#fff5d9;border-radius:12px}
+</style>
+</head>
+<body>
+<main class="card">
+<div style="font-size:42px">🍮 🌼 🎀</div>
+<p>초대합니다 ♡</p>
+<h1>심세나의 여섯 번째 생일</h1>
+<p>안녕! 친구들아 ♡<br>
+내 생일 파티에 초대할게!<br>
+나 심세나가 여섯 살이 되었어요!<br>
+친구들과 함께 신나게 놀고 싶어요.<br>
+친구들아, 꼭 와줘! 기다릴게 ♡</p>
+
+<div class="section">
+<h2>🎂 Birthday Party</h2>
+<p>2027년 3월 1일 월요일<br>
+오후 2시</p>
+<p><b>타타스 키즈카페</b><br>
+충남 아산시 모종남로42번길 9<br>
+지락빌딩 4층</p>
+<a class="button" href="https://naver.me/5JqgZ0Hh" target="_blank">네이버 지도로 길 찾기</a>
+</div>
+
+<div class="section">
+<h2>💌 참석 여부 알려주기</h2>
+<form id="rsvp">
+<input id="guest" placeholder="이름을 적어줘" required>
+<select id="attendance">
+<option value="참석할게요">참석할게요 ♡</option>
+<option value="참석이 어려워요">참석이 어려워요</option>
+</select>
+<button type="submit">보내기</button>
+</form>
+</div>
+
+<div class="section">
+<h2>📮 세나에게 편지 쓰기</h2>
+<p>친구들아, 나에게 편지를 써줘!<br>
+내 생일을 축하하는 예쁜 말을 남겨줘!</p>
+<form id="guestbook">
+<input id="writer" placeholder="이름이 뭐야?" required>
+<textarea id="message" rows="4" placeholder="세나에게 하고 싶은 말은?" required></textarea>
+<button type="submit">편지 남기기</button>
+</form>
+<div id="messages"></div>
+</div>
+<p style="margin-top:30px">우리 꼭 만나요 ♡</p>
+</main>
+<script>
+const SUPABASE_URL = "ISI_URL_SUPABASE_KAMU";
+const SUPABASE_ANON_KEY = "ISI_ANON_KEY_SUPABASE_KAMU";
+</script>
+</body>
+</html>
