@@ -149,7 +149,10 @@ document.getElementById("rsvp").addEventListener("submit", async e => {
 
   const { error } = await sb.from("rsvps").insert([
     { guest_name, attendance }
-  ]);
+  ]); if (error) {
+  alert("RSVP ERROR: " + error.message);
+  return;
+  }
 
   alert(error
   ? "참석 여부를 보내지 못했어요. 다시 한 번 시도해 주세요. ♡"
