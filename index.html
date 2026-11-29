@@ -142,6 +142,7 @@ async function loadMessages() {
 // RSVP: pengunjung hanya dapat mengirim jawaban
 document.getElementById("rsvp").addEventListener("submit", async e => {
   e.preventDefault();
+ alert("Tombol buku tamu terdeteksi!");
 
   const guest_name = document.getElementById("guest").value.trim();
   const attendance = document.getElementById("attendance").value;
