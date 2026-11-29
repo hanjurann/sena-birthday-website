@@ -139,27 +139,33 @@ async function loadMessages() {
   });
 }
 
+
 // RSVP: pengunjung hanya dapat mengirim jawaban
 document.getElementById("rsvp").addEventListener("submit", async e => {
   e.preventDefault();
- alert("Tombol buku tamu terdeteksi!");
 
   const guest_name = document.getElementById("guest").value.trim();
   const attendance = document.getElementById("attendance").value;
 
-  const { error } = await sb.from("rsvps").insert([
-    { guest_name, attendance }
-  ]); if (error) {
-  alert("RSVP ERROR: " + error.message);
-  return;
+  try {
+    const { error } = await sb.from("rsvps").insert([
+      { guest_name, attendance }
+    ]);
+
+    if (error) {
+      alert("전송 실패: " + error.message);
+      return;
+    }
+
+    alert("참석 여부를 알려줘서 고마워요! ♡");
+    e.target.reset();
+
+  } catch (err) {
+    alert("오류가 발생했어요. 다시 시도해 주세요. ♡");
+    console.error("RSVP error:", err);
   }
-
-  alert(error
-  ? "참석 여부를 보내지 못했어요. 다시 한 번 시도해 주세요. ♡"
-  : "참석 여부를 알려줘서 고마워요! ♡");
-
-  if (!error) e.target.reset();
 });
+
 
 // Buku tamu: kirim pesan
 document.getElementById("guestbook").addEventListener("submit", async e => {
