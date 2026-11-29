@@ -151,7 +151,9 @@ document.getElementById("rsvp").addEventListener("submit", async e => {
     { guest_name, attendance }
   ]);
 
-  alert(error ? "Belum berhasil. Coba lagi ya." : "Terima kasih sudah menjawab! ♡");
+  alert(error
+  ? "전송에 실패했어요. 다시 시도해 주세요."
+  : "참석 여부를 알려줘서 고마워요! ♡");
 
   if (!error) e.target.reset();
 });
@@ -168,9 +170,9 @@ document.getElementById("guestbook").addEventListener("submit", async e => {
   ]);
 
   if (error) {
-    alert("Gagal: " + error.message);
+    alert("편지를 보내지 못했어요. 다시 시도해 주세요.");
   } else {
-    alert("Terima kasih sudah menulis surat untuk Sena! ♡");
+    alert("세나에게 예쁜 편지를 써줘서 고마워요! ♡");
     e.target.reset();
     loadMessages();
   }
